@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bunny Cozy Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: linear-gradient(#ffe0f4, #ffd6ec, #ffe9f7);
+    font-family: 'Nunito', sans-serif;
+    text-align: center;
+    padding: 20px;
+    color: #ff78b4;
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    color: #ff66b3;
+    text-shadow: 0 0 10px #ffb3d9;
+  }
+
+  #stats {
+    font-size: 1.3rem;
+    background: #ffffffaa;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px #ffb3d9;
+  }
+
+  .bunny-box {
+    background: #fff3fb;
+    padding: 20px;
+    border-radius: 20px;
+    width: 300px;
+    margin: 0 auto 25px auto;
+    box-shadow: 0 0 15px #ffb3d9;
+  }
+
+  .bunny {
+    font-size: 4rem;
+  }
+
+  .order {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #ff66b3;
+  }
+
+  .menu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  button {
+    background: #ffb6da;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #ff8ec7;
+  }
+</style>
+</head>
+<body>
+  <h1>🐰 Bunny Cozy Café 🧁</h1>
+  <div id="stats">Score: <span id="score">0</span> | Time: <span id="timer">30</span>s</div>
+
+  <div class="bunny-box">
+    <div class="bunny">🐰</div>
+    <div class="order">Bunny wants: <span id="request">🧁</span></div>
+  </div>
+
+  <div class="menu">
+    <button onclick="serve('🧁')">🧁 Cupcake</button>
+    <button onclick="serve('🍵')">🍵 Bunny Tea</button>
+    <button onclick="serve('🍪')">🍪 Cookie</button>
+  </div>
+
+<script>
+  const items = ["🧁", "🍵", "🍪"];
+
+  function newRequest() {
+    const random = items[Math.floor(Math.random() * items.length)];
+    document.getElementById("request").textContent = random;
+  }
+
+  let score = 0;
+  const scoreEl = document.getElementById("score");
+
+  function serve(item) {
+    const currentRequest = document.getElementById("request").textContent;
+
+    if (item === currentRequest) {
+      score++;
+      scoreEl.textContent = score;
+      newRequest();
+    }
+  }
+
+  // TIMER
+  let timeLeft = 30;
+  const timerEl = document.getElementById("timer");
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      alert("⏱️ Time's up! Your final Bunny Café score is: " + score + " ♡");
+
+      const buttons = document.querySelectorAll("button");
+      buttons.forEach(btn => btn.disabled = true);
+    }
+  }, 1000);
+
+  newRequest();
+</script>
+</body>
+</html>

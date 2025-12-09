@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Whack‑a‑Bunny ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(#ffd2ec, #ffeaf7);
+    text-align: center;
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    color: #ff66b3;
+    text-shadow: 0 0 10px #ffb3d9;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #ff87c4;
+    margin-bottom: 20px;
+  }
+
+  .game {
+    width: 330px;
+    height: 330px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .hole {
+    width: 100px;
+    height: 100px;
+    background: #ffcced;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #ffb3d9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 2.5rem;
+  }
+
+  .hole.active {
+    background: #ff9ed9;
+  }
+
+  .score {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: #ff66b3;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>whack a bunny</h1>
+<div class="subtitle">Tap the bunnies before they hop away! ૮₍｡ •ᴥ•｡₎ა ♡</div>
+
+<div class="game" id="game"></div>
+<div class="score">Score: <span id="score">0</span></div>
+
+<script>
+  const game = document.getElementById('game');
+  const scoreDisplay = document.getElementById('score');
+  let score = 0;
+
+  for (let i = 0; i < 9; i++) {
+    const hole = document.createElement('div');
+    hole.classList.add('hole');
+    hole.addEventListener('click', () => {
+      if (hole.classList.contains('active')) {
+        score++;
+        scoreDisplay.textContent = score;
+        hole.textContent = '';
+        hole.classList.remove('active');
+      }
+    });
+    game.appendChild(hole);
+  }
+
+  function popBunny() {
+    const holes = document.querySelectorAll('.hole');
+    holes.forEach(h => { h.textContent = ''; h.classList.remove('active'); });
+
+    const randomHole = holes[Math.floor(Math.random() * holes.length)];
+    randomHole.classList.add('active');
+    randomHole.textContent = '🐰';
+
+    setTimeout(() => {
+      randomHole.textContent = '';
+      randomHole.classList.remove('active');
+    }, 900);
+  }
+
+  setInterval(popBunny, 1000);
+  let timeLeft = 50;
+  let timerDisplay = document.createElement('div');
+  timerDisplay.style.fontSize = '1.4rem';
+  timerDisplay.style.color = '#ff66b3';
+  timerDisplay.style.marginTop = '10px';
+  timerDisplay.textContent = `Time: ${timeLeft}s`;
+  document.body.insertBefore(timerDisplay, document.getElementById('game'));
+
+  const countdown = setInterval(() => {
+    timeLeft--;
+    timerDisplay.textContent = `Time: ${timeLeft}s`;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      alert(`Time's up! You scored: ${score} points!`);
+    }
+  }, 1000);
+
+</script>
+
+</body>
+</html>

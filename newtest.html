@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugarbelle Games</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Nunito", sans-serif;
+      background: #ffeaf5;
+      color: #ff80b7;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(#ffd3ec, #ffeaf5);
+    }
+
+    header h1 {
+      font-family: "Baloo 2", cursive;
+      font-size: 3.5rem;
+      margin: 0;
+      color: #ff7abf;
+      text-shadow: 0 2px 8px rgba(255, 150, 200, 0.6);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #ff9acb;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 25px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(255, 145, 200, 0.2);
+      transition: 0.3s ease;
+      border: 3px solid #ffd0e8;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(255, 145, 200, 0.3);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-family: "Baloo 2", cursive;
+      font-size: 1.6rem;
+      margin: 0;
+      color: #ff74b2;
+    }
+
+    .card button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #ffb6da;
+      border: none;
+      border-radius: 15px;
+      font-family: "Baloo 2", cursive;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .card button:hover {
+      background: #ff8ec7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>candy clicker</h1>
+    <p>Every click sprinkles a little bit of sugar magic✧˖°</p>
+  </header>
+   <section class="game-grid">
+    <div class="card">
+	<h1>🍬 Candy Clicker 🍭</h1>
+
+<button id="candyBtn">Click Me!</button>
+
+<div id="score">Candies: 0</div>
+
+<!-- SHOP -->
+<div id="shop">
+  <h2>🛒 Shop</h2>
+
+  <div class="shopItem">
+    <button onclick="buyMultiplier()">🍩 +1 Candy Per Click (Cost: 100)</button>
+  </div>
+
+  <div class="shopItem">
+    <button onclick="buyAuto()">🎀 Auto Candy (+1/sec) (Cost: 200)</button>
+  </div>
+</div>
+
+<script>
+  let candies = 0;
+  let multiplier = 1;
+  let auto = 0;
+
+  const btn = document.getElementById("candyBtn");
+  const score = document.getElementById("score");
+
+  // Click to earn candies
+  btn.onclick = function() {
+    candies += multiplier;
+    updateScore();
+  };
+
+  // Update text on screen
+  function updateScore() {
+    score.innerHTML = "Candies: " + candies;
+  }
+
+  // Shop: Buy click multiplier
+  function buyMultiplier() {
+    if (candies >= 100) {
+      candies -= 100;
+      multiplier++;
+      updateScore();
+      alert("Yay! Your clicks give more candy! 🍬");
+    } else {
+      alert("Not enough candies!");
+    }
+  }
+
+  // Shop: Buy auto candy generator
+  function buyAuto() {
+    if (candies >= 100) {
+      candies -= 200;
+      auto++;
+      updateScore();
+      alert("Auto candy unlocked! 🎉");
+    } else {
+      alert("Not enough candies!");
+    }
+  }
+
+  // Auto candy every second
+  setInterval(function() {
+    candies += auto;
+    updateScore();
+  }, 1000);
+  </script>
+    </div>
+	</body>
+	</html>

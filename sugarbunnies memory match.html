@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Memory Match - Cute Pastel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    background: linear-gradient(#ffd1ec, #ffeef8);
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    color: #ff66b3;
+    text-shadow: 0 0 10px #ffb3d9;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #ff87c4;
+    margin-bottom: 25px;
+  }
+
+  .game-container {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    gap: 15px;
+    padding: 20px;
+    background: #ffcced;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #ffb3d9;
+  }
+
+  .card {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .card.flipped {
+    background: #ff9ed9;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  .card.matched {
+    background: #ff66b3;
+    color: white;
+    cursor: default;
+  }
+</style>
+</head>
+<body>
+  <h1>memory match</h1>
+  <div class="subtitle">Flip the cards & uncover sweet little pairs ♡</div>
+
+  <div class="game-container" id="game"></div>
+
+<script>
+  const emojis = ["🍬","🍭","🍫","🍩","🍓","🎀","🧁","💖"];
+  let cards = [...emojis, ...emojis];
+  cards.sort(() => Math.random() - 0.5);
+
+  const game = document.getElementById("game");
+  let firstCard = null;
+  let lockBoard = false;
+
+  cards.forEach((emoji) => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.dataset.value = emoji;
+    card.addEventListener("click", flipCard);
+    game.appendChild(card);
+  });
+
+  function flipCard() {
+    if (lockBoard || this.classList.contains("flipped")) return;
+
+    this.classList.add("flipped");
+    this.textContent = this.dataset.value;
+
+    if (!firstCard) {
+      firstCard = this;
+      return;
+    }
+
+    if (firstCard.dataset.value === this.dataset.value) {
+      firstCard.classList.add("matched");
+      this.classList.add("matched");
+      firstCard = null;
+    } else {
+      lockBoard = true;
+      setTimeout(() => {
+        firstCard.classList.remove("flipped");
+        this.classList.remove("flipped");
+        firstCard.textContent = "";
+        this.textContent = "";
+        firstCard = null;
+        lockBoard = false;
+      }, 900);
+    }
+  }
+</script>
+</body>
+</html>
